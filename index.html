@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise for Ammar</title>
+<style>
+  /* Basic Reset */
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+  body, html {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #ffc0cb;
+    position: relative;
+  }
+
+  /* Center Elements */
+  .center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+
+  /* Start Button */
+  #startScreen button {
+    padding:20px 40px; font-size:28px;
+    background:#ff1493; color:white; border:none; border-radius:15px; cursor:pointer;
+    box-shadow:0 0 20px #ff69b4;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.1);} }
+
+  /* Countdown & Big text */
+  .bigText { font-size:64px; font-weight:bold; color:#fff; text-shadow:2px 2px 10px #ff69b4; }
+
+  /* Cake */
+  #cake { width:400px; height:400px; border-radius:50%; background:#fff0f5; margin:auto;
+          position:relative; box-shadow:0 0 50px pink; }
+  #cake .slice { width:200px; height:200px; background:#ffb6c1;
+                 clip-path: polygon(50% 0,100% 100%,0 100%);
+                 position:absolute; top:100px; left:100px;
+                 transform-origin:bottom center; animation: sliceAnim 2s forwards; }
+  @keyframes sliceAnim { from{transform:rotate(0deg);} to{transform:rotate(30deg);} }
+
+  /* Wishes & Poetry */
+  #wishes, #poetry1, #poetry2, #giftWrap, #ammarPic, #surprise, #finalMsg { display:none; }
+  .textBox { max-width:800px; padding:20px; font-size:28px; color:#fff;
+             background:rgba(255,105,180,0.3); border-radius:20px; text-align:center;
+             line-height:1.6; text-shadow:2px 2px 5px #ff69b4; }
+
+  /* Buttons */
+  .nextBtn { margin-top:20px; padding:15px 35px; font-size:24px;
+             background:#ff1493; color:#fff; border:none; border-radius:12px;
+             cursor:pointer; box-shadow:0 0 15px #ff69b4; }
+
+  /* Scratch/Reveal replacement */
+  .imgBox { width:400px; height:400px; margin:auto; border-radius:25px;
+            box-shadow:0 0 25px pink; overflow:hidden; position:relative; cursor:pointer; }
+  .imgBox img { width:100%; height:100%; object-fit:cover; border-radius:25px; }
+
+  /* I LOVE YOU Neon */
+  #surpriseContent { position:relative; width:100%; height:100%; background:black; overflow:hidden; }
+  .heartText { position:absolute; font-size:36px; color:#ff1493; font-weight:bold;
+               animation: floatHeart 5s linear infinite; text-shadow:0 0 20px #ff69b4,0 0 40px #ff1493; }
+  @keyframes floatHeart { 0%{transform:translateY(100vh) rotate(0deg);} 100%{transform:translateY(-100vh) rotate(360deg);} }
+
+  /* Sparkles */
+  .sparkle { position:absolute; width:6px; height:6px; background: #fff0ff; border-radius:50%; opacity:0.8;
+             animation: sparkleAnim 3s linear infinite; }
+  @keyframes sparkleAnim { 0%,100%{opacity:0;}50%{opacity:1;} }
+
+  /* Balloons & petals */
+  .balloon, .petal {
+    position:absolute; width:20px; height:30px; background:#ff1493; border-radius:50%; animation:fall 8s linear infinite;
+  }
+  @keyframes fall { 0%{transform:translateY(-50px);} 100%{transform:translateY(100vh);} }
+
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="bgMusic" src="Beyhadh Maya - Love Stuck(M4A_128K).m4a"></audio>
+
+<!-- Start Screen -->
+<div class="center" id="startScreen">
+  <button onclick="startSequence()">Click to Start 🎉</button>
+</div>
+
+<!-- Countdown -->
+<div class="center bigText" id="countdown"></div>
+
+<!-- Birthday Text -->
+<div class="center bigText" id="birthdayText">It's 12 AM. The day of your birthday 🎂</div>
+
+<!-- Cake -->
+<div class="center" id="cakeScreen">
+  <div id="cake"><div class="slice"></div></div>
+  <button class="nextBtn" onclick="showWishes()">Next</button>
+</div>
+
+<!-- Wishes -->
+<div class="center" id="wishes">
+  <div class="textBox">
+    Dear Ammar,<br>
+    آج کا دن آپ کے لیے خوشیوں بھرا ہو۔<br>
+    May Allah bless you with health, success, and endless happiness.<br>
+    آپ کی ہر دعا قبول ہو، اور ہر مشکل آسان ہو جائے۔<br>
+    May your life be filled with love, peace, and beautiful moments.<br>
+    You deserve all the best in this world.<br>
+    Happy Birthday once again! 🎉
+  </div>
+  <button class="nextBtn" onclick="showPoetry1()">Next</button>
+</div>
+
+<!-- Poetry 1 -->
+<div class="center" id="poetry1">
+  <div class="textBox">
+    تجھے روز دیکھوں قریب سے<br>
+    میرے شوق بھی ہیں عجیب سے<br>
+    میں نے مانگا ہے بس تجھی کو اپنے رب اور اس کے حبیب سے<br>
+    میری آنکھوں میں ہے بس عاجزی میرے خواب بھی ہیں غریب سے<br>
+    میرے سب دکھوں کی دوا ہو تم ملے کیا سکوں پھر طبیب سے<br>
+    میں بہت ہی خوش ہوں جوڑ کر نصیب اپنے تیرے نصیب سے
+  </div>
+  <button class="nextBtn" onclick="showPoetry2()">Next</button>
+</div>
+
+<!-- Poetry 2 -->
+<div class="center" id="poetry2">
+  <div class="textBox">
+    چاند کہوں تو چھپ جاؤ گے<br>
+    خواب کہوں تو ٹوٹ جاؤ گے<br>
+    گلاب کہوں تو بکھر جاؤ گے<br>
+    دوست کہوں تو چھوڑ جو گے<br>
+    چلو آ پ کا نام زندگی رکھ دوں<br>
+    موت سے پہلے تو نہیں چھوڑ پاؤ گے
+  </div>
+  <button class="nextBtn" onclick="showGift()">Next</button>
+</div>
+
+<!-- Gift Wrap -->
+<div class="center" id="giftWrap">
+  <div class="imgBox" onclick="revealFatherPic()">
+    <img id="giftImg" src="IMG-20260126-WA0068.jpg" style="opacity:0.3;">
+  </div>
+  <div id="giftText" class="textBox" style="display:none;">
+    I am thankful to your father for raising you so beautifully
+  </div>
+  <button class="nextBtn" onclick="showAmmarPic()">Next</button>
+</div>
+
+<!-- Ammar Picture -->
+<div class="center" id="ammarPic">
+  <div class="imgBox">
+    <img src="Lumii_20260111_155759958.jpg">
+  </div>
+  <div class="textBox">And my moon, you are the only one ♥️</div>
+  <button class="nextBtn" onclick="showSurprise()">Surprise</button>
+</div>
+
+<!-- Surprise I LOVE YOU -->
+<div id="surprise">
+  <div id="surpriseContent"></div>
+  <button class="nextBtn" onclick="showFinal()">Next</button>
+</div>
+
+<!-- Final Message -->
+<div class="center" id="finalMsg">
+  <div class="textBox">
+    Happy Birthday Ammar! 🌹<br>
+    Wishing you all the love, joy, and endless beautiful moments in life! ❤️
+  </div>
+</div>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  const startScreen = document.getElementById('startScreen');
+  const countdownEl = document.getElementById('countdown');
+  const birthdayText = document.getElementById('birthdayText');
+  const cakeScreen = document.getElementById('cakeScreen');
+  const wishes = document.getElementById('wishes');
+  const poetry1 = document.getElementById('poetry1');
+  const poetry2 = document.getElementById('poetry2');
+  const giftWrap = document.getElementById('giftWrap');
+  const ammarPic = document.getElementById('ammarPic');
+  const surprise = document.getElementById('surprise');
+  const surpriseContent = document.getElementById('surpriseContent');
+  const finalMsg = document.getElementById('finalMsg');
+  const giftImg = document.getElementById('giftImg');
+  const giftText = document.getElementById('giftText');
+
+  // Balloons & Petals
+  for(let i=0;i<100;i++){
+    let b = document.createElement('div');
+    b.className='balloon';
+    b.style.left=Math.random()*100+'vw';
+    b.style.animationDelay=Math.random()*5+'s';
+    document.body.appendChild(b);
+
+    let p = document.createElement('div');
+    p.className='petal';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDelay=Math.random()*5+'s';
+    document.body.appendChild(p);
+  }
+
+  // Sparkles
+  for(let i=0;i<100;i++){
+    let s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDelay=Math.random()*5+'s';
+    document.body.appendChild(s);
+  }
+
+  // Start sequence
+  function startSequence(){
+    startScreen.style.display='none';
+    music.play();
+    let count=3;
+    countdownEl.style.display='block';
+    let interval = setInterval(()=>{
+      countdownEl.textContent=count;
+      count--;
+      if(count<0){ clearInterval(interval); countdownEl.style.display='none'; birthdayText.style.display='block';
+        setTimeout(()=>{ birthdayText.style.display='none'; cakeScreen.style.display='block'; },3000);
+      }
+    },1000);
+  }
+
+  function showWishes(){ cakeScreen.style.display='none'; wishes.style.display='block'; }
+  function showPoetry1(){ wishes.style.display='none'; poetry1.style.display='block'; }
+  function showPoetry2(){ poetry1.style.display='none'; poetry2.style.display='block'; }
+  function showGift(){ poetry2.style.display='none'; giftWrap.style.display='block'; }
+
+  function revealFatherPic(){ giftImg.style.opacity='1'; giftText.style.display='block'; }
+  function showAmmarPic(){ giftWrap.style.display='none'; ammarPic.style.display='block'; }
+
+  function showSurprise(){
+    ammarPic.style.display='none'; surprise.style.display='block';
+    // generate 100 I LOVE YOU
+    for(let i=0;i<100;i++){
+      let t=document.createElement('div');
+      t.className='heartText';
+      t.style.left=Math.random()*90+'vw';
+      t.style.fontSize=(20+Math.random()*40)+'px';
+      t.textContent='I LOVE YOU ❤️';
+      surpriseContent.appendChild(t);
+    }
+  }
+
+  function showFinal(){ surprise.style.display='none'; finalMsg.style.display='block'; }
+
+</script>
+
+</body>
+  </html>
